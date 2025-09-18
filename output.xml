@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.7 on win32)" generated="2025-09-18T20:21:29.551793" rpa="false" schemaversion="5">
+<suite id="s1" name="Api Tests" source="C:\Users\amill\OneDrive\Área de Trabalho\testes\api_tests.robot">
+<test id="s1-t1" name="Teste - Gerar Token de Autorizacao" line="8">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-18T20:21:29.807106" level="INFO">${auth_body} = {'username': 'admin', 'password': 'password123'}</msg>
+<var>${auth_body}</var>
+<arg>username=admin</arg>
+<arg>password=password123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-18T20:21:29.806504" elapsed="0.000677"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-09-18T20:21:29.808036" level="INFO">Creating Session using : alias=restful_session, url=https://restful-booker.herokuapp.com, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>restful_session</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-09-18T20:21:29.807740" elapsed="0.000630"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-09-18T20:21:30.650200" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/auth 
+ path_url=/auth 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '48', 'Content-Type': 'application/json'} 
+ body=b'{"username": "admin", "password": "password123"}' 
+ </msg>
+<msg time="2025-09-18T20:21:30.650439" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/auth 
+ status=200, reason=OK 
+ headers={'Content-Length': '27', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Thu, 18 Sep 2025 23:21:30 GMT', 'Etag': 'W/"1b-6OcWFFmGFw6j4dSc7aOd6fbeHRs"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=TLFPXfHn0g2xcAZ86rnm5qZt4G5AvOETGijtBK%2B483c%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758237690"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=TLFPXfHn0g2xcAZ86rnm5qZt4G5AvOETGijtBK%2B483c%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758237690"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"token":"b910605b5a5f94b"} 
+ </msg>
+<msg time="2025-09-18T20:21:30.650572" level="INFO">C:\Users\amill\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-18T20:21:30.652082" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>restful_session</arg>
+<arg>/auth</arg>
+<arg>json=${auth_body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-18T20:21:29.808775" elapsed="0.843415"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-18T20:21:30.653763" level="INFO">{'token': 'b910605b5a5f94b'}</msg>
+<arg>${resp.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.652682" elapsed="0.001175"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-09-18T20:21:30.657298" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.656416" elapsed="0.001007"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-18T20:21:30.661360" level="INFO">${token} = b910605b5a5f94b</msg>
+<var>${token}</var>
+<arg>${resp.json()}[token]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.660250" elapsed="0.001171"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T20:21:30.662435" level="INFO">${token} = b910605b5a5f94b</msg>
+<arg>${token}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.662025" elapsed="0.000485"/>
+</kw>
+<status status="PASS" start="2025-09-18T20:21:29.804935" elapsed="0.860875"/>
+</test>
+<test id="s1-t2" name="Teste - Criar um Agendamento e Deletar" line="17">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-18T20:21:30.685971" level="INFO">${booking_dates} = {'checkin': '2024-01-01', 'checkout': '2024-01-02'}</msg>
+<var>${booking_dates}</var>
+<arg>checkin=2024-01-01</arg>
+<arg>checkout=2024-01-02</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.685635" elapsed="0.000379"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-18T20:21:30.686663" level="INFO">${booking_body} = {'firstname': 'Amill', 'lastname': 'Teste', 'totalprice': '150', 'depositpaid': False, 'bookingdates': {'checkin': '2024-01-01', 'checkout': '2024-01-02'}, 'additionalneeds': 'Lembrancinha'}</msg>
+<var>${booking_body}</var>
+<arg>firstname=Amill</arg>
+<arg>lastname=Teste</arg>
+<arg>totalprice=150</arg>
+<arg>depositpaid=${False}</arg>
+<arg>bookingdates=${booking_dates}</arg>
+<arg>additionalneeds=Lembrancinha</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.686278" elapsed="0.000440"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-09-18T20:21:30.856251" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/booking 
+ path_url=/booking 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '190', 'Content-Type': 'application/json'} 
+ body=b'{"firstname": "Amill", "lastname": "Teste", "totalprice": "150", "depositpaid": false, "bookingdates": {"checkin": "2024-01-01", "checkout": "2024-01-02"}, "additionalneeds": "Lembrancinha"}' 
+ </msg>
+<msg time="2025-09-18T20:21:30.856435" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/booking 
+ status=200, reason=OK 
+ headers={'Content-Length': '202', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Thu, 18 Sep 2025 23:21:30 GMT', 'Etag': 'W/"ca-mJ0NqzKwc0g70fZvzdIMYYCVoaU"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=TLFPXfHn0g2xcAZ86rnm5qZt4G5AvOETGijtBK%2B483c%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758237690"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=TLFPXfHn0g2xcAZ86rnm5qZt4G5AvOETGijtBK%2B483c%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758237690"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"bookingid":272,"booking":{"firstname":"Amill","lastname":"Teste","totalprice":150,"depositpaid":false,"bookingdates":{"checkin":"2024-01-01","checkout":"2024-01-02"},"additionalneeds":"Lembrancinha"}} 
+ </msg>
+<msg time="2025-09-18T20:21:30.856572" level="INFO">C:\Users\amill\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-18T20:21:30.857518" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>restful_session</arg>
+<arg>/booking</arg>
+<arg>json=${booking_body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.691551" elapsed="0.166057"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-18T20:21:30.859249" level="INFO">{'bookingid': 272, 'booking': {'firstname': 'Amill', 'lastname': 'Teste', 'totalprice': 150, 'depositpaid': False, 'bookingdates': {'checkin': '2024-01-01', 'checkout': '2024-01-02'}, 'additionalneeds': 'Lembrancinha'}}</msg>
+<arg>${resp.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.858170" elapsed="0.001186"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-09-18T20:21:30.860839" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.859912" elapsed="0.001051"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-18T20:21:30.862163" level="INFO">${bookingid} = 272</msg>
+<var>${bookingid}</var>
+<arg>${resp.json()}[bookingid]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.861344" elapsed="0.000863"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-18T20:21:30.862977" level="INFO">${headers} = {'Cookie': 'token=b910605b5a5f94b'}</msg>
+<var>${headers}</var>
+<arg>Cookie=token=${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.862577" elapsed="0.000440"/>
+</kw>
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2025-09-18T20:21:31.058643" level="INFO">DELETE Request : url=https://restful-booker.herokuapp.com/booking/272 
+ path_url=/booking/272 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Cookie': 'token=b910605b5a5f94b', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2025-09-18T20:21:31.058796" level="INFO">DELETE Response : url=https://restful-booker.herokuapp.com/booking/272 
+ status=201, reason=Created 
+ headers={'Content-Length': '7', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Thu, 18 Sep 2025 23:21:30 GMT', 'Etag': 'W/"7-rM9AyJuqT6iOan/xHh+AW+7K/T8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=TLFPXfHn0g2xcAZ86rnm5qZt4G5AvOETGijtBK%2B483c%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758237690"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=TLFPXfHn0g2xcAZ86rnm5qZt4G5AvOETGijtBK%2B483c%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758237690"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Created 
+ </msg>
+<msg time="2025-09-18T20:21:31.058903" level="INFO">C:\Users\amill\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-18T20:21:31.059572" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>restful_session</arg>
+<arg>/booking/${bookingid}</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-18T20:21:30.863311" elapsed="0.196332"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-18T20:21:31.061138" level="INFO">201</msg>
+<arg>${resp.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-18T20:21:31.060358" elapsed="0.000857"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-09-18T20:21:31.063184" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>201</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-09-18T20:21:31.062419" elapsed="0.000865"/>
+</kw>
+<status status="PASS" start="2025-09-18T20:21:30.681328" elapsed="0.382542"/>
+</test>
+<status status="PASS" start="2025-09-18T20:21:29.555656" elapsed="1.510001"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Api Tests" id="s1" pass="2" fail="0" skip="0">Api Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
